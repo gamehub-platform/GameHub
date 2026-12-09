@@ -887,6 +887,7 @@
       "fallout-shelter-pc":"https://cdn.cloudflare.steamstatic.com/steam/apps/588430/header.jpg",
     };
     const DOWNLOAD_GAMES = [
+      {id:"halo-ce-port-android",title:"Halo CE Port Android v3.5",platform:"Android",genre:"Halo / Shooter / Acción",price:"Descarga externa",description:"Port de Halo: Combat Evolved para Android. Esta ficha incluye dos archivos separados: el APK Launcher y los datos ISO en español. Usa únicamente archivos cuya distribución tengas autorizada.",requirements:"Se necesitan ambos archivos. Según las instrucciones proporcionadas: instala el APK Launcher, abre la aplicación y carga el archivo ISO en español cuando lo solicite. La compatibilidad puede variar según el dispositivo.",url:"https://www.mediafire.com/file/ki8k66rraroptw9/H4lo-CE-Full-3.5.apk/file",dataUrl:"https://www.mediafire.com/file/l2cxgkassor4yt1/HaloCE_es.iso",cover:"linear-gradient(135deg,#102d22,#64748b)"},
       {id:"halo-mcc",title:"Halo: The Master Chief Collection",platform:"PC",genre:"Halo / Shooter / Saga",price:"De pago",description:"Colección principal con Halo: Reach, Combat Evolved Anniversary, Halo 2: Anniversary, Halo 3, ODST y Halo 4.",requirements:"PC Windows; revisa los requisitos y el espacio necesario en Steam o Xbox antes de instalar.",url:"https://store.steampowered.com/app/976730/Halo_The_Master_Chief_Collection/",cover:"linear-gradient(135deg,#102d22,#6b8e23)"},
       {id:"halo-ce-anniversary",title:"Halo: Combat Evolved Anniversary",platform:"PC / Xbox",genre:"Halo / Shooter / Campaña",price:"Incluido en The Master Chief Collection",description:"Primera aventura de la saga Halo en su edición Anniversary. No existe APK oficial para Android.",requirements:"PC Windows o Xbox compatible. Se instala mediante la colección oficial.",url:"https://store.steampowered.com/app/976730/Halo_The_Master_Chief_Collection/",cover:"linear-gradient(135deg,#102d22,#64748b)"},
       {id:"halo-2-anniversary",title:"Halo 2: Anniversary",platform:"PC / Xbox",genre:"Halo / Shooter / Campaña",price:"Incluido en The Master Chief Collection",description:"Segunda entrega de la saga en su edición Anniversary. No existe APK oficial para Android.",requirements:"PC Windows o Xbox compatible. Se instala mediante la colección oficial.",url:"https://store.steampowered.com/app/976730/Halo_The_Master_Chief_Collection/",cover:"linear-gradient(135deg,#111827,#0e7490)"},
@@ -1744,7 +1745,8 @@
           <p class="download-description">${escapeHTML(game.description)}</p>
           <div class="download-card-footer">
             <button class="chip" onclick="openDownloadDetails('${game.id}')">Ver ficha</button>
-            ${game.catalogSource && !game.url ? `<span class="apk-download-btn disabled" aria-disabled="true">DISPONIBILIDAD NO CONFIRMADA</span>` :
+            ${game.id === 'halo-ce-port-android' ? `<a class="apk-download-btn" href="${game.url}" target="_blank" rel="noopener noreferrer" onclick="logGameDownload('${game.id}')">⬇ DESCARGAR APK LAUNCHER</a><a class="apk-download-btn" href="${game.dataUrl}" target="_blank" rel="noopener noreferrer" onclick="logGameDownload('${game.id}')">⬇ DESCARGAR DATOS ISO</a>` :
+              game.catalogSource && !game.url ? `<span class="apk-download-btn disabled" aria-disabled="true">DISPONIBILIDAD NO CONFIRMADA</span>` :
               (game.catalogSource ? `<a class="apk-download-btn" href="${game.url}" target="_blank" rel="noopener noreferrer">↗ CONSULTAR TIENDA</a>` :
               (game.apkUrl ? `<button class="apk-download-btn" type="button" onclick="startGameDownload('${game.id}')">⬇ DESCARGAR DENTRO DE GAMEHUB</button>` :
               (game.id === 'geometry-dash' ? `<a class="apk-download-btn" href="${game.url}" target="_blank" rel="noopener noreferrer" onclick="logGameDownload('${game.id}')">⬇ ABRIR GOOGLE PLAY</a>` :
@@ -1752,10 +1754,11 @@
               (game.id === 'gta-san-andreas-android' ? `<span class="apk-download-btn disabled" aria-disabled="true">APK NO DISPONIBLE</span>` :
               `<a class="apk-download-btn" href="${game.url}" target="_blank" rel="noopener noreferrer" onclick="logGameDownload('${game.id}')">↗ ABRIR TIENDA OFICIAL</a>`)))))}
           </div>
-          <p class="download-platform-note">${game.id === 'geometry-dash' ? 'Instalación oficial para Android desde Google Play; GameHub no aloja el archivo APK.' :
+          <p class="download-platform-note">${game.id === 'halo-ce-port-android' ? 'Descarga los dos archivos por separado. Primero instala el APK Launcher y después carga el ISO en español desde la aplicación. Enlaces externos de MediaFire.' :
+            (game.id === 'geometry-dash' ? 'Instalación oficial para Android desde Google Play; GameHub no aloja el archivo APK.' :
             (game.id.startsWith('halo-') ? 'No existe APK oficial de Halo para Android. Este enlace abre la versión oficial de PC.' :
             (game.id === 'gta-san-andreas-android' ? 'No se proporciona un APK externo. Consulta la clasificación y disponibilidad oficial del juego.' :
-            (game.apkUrl ? 'APK disponible desde la fuente indicada. Comprueba la compatibilidad antes de instalar.' : 'La instalación se realiza desde la página oficial del desarrollador o tienda.')))}</p>
+            (game.apkUrl ? 'APK disponible desde la fuente indicada. Comprueba la compatibilidad antes de instalar.' : 'La instalación se realiza desde la página oficial del desarrollador o tienda.'))))}</p>
         </div>
       </article>`).join("");
       renderDownloadPagination(totalPages);
@@ -1813,9 +1816,10 @@
         <div class="detail-row"><span>Precio</span><strong>${escapeHTML(game.price)}</strong></div>
         <div class="detail-row"><span>Valoración GAMEHUB</span><strong>Pendiente de reseñas</strong></div>
         <div style="padding:13px 0"><strong style="font-size:.88rem">Requisitos / compatibilidad</strong><p class="muted" style="font-size:.82rem;line-height:1.5;margin-top:6px">${escapeHTML(game.requirements)}</p></div>
-        ${game.apkUrl ? `<button class="apk-download-btn" style="margin-top:8px" type="button" onclick="startGameDownload('${game.id}')">⬇ Descargar APK desde GameHub</button>` :
+        ${game.id === 'halo-ce-port-android' ? `<div class="apk-actions" style="margin-top:10px"><a class="apk-download-btn" href="${game.url}" target="_blank" rel="noopener noreferrer" onclick="logGameDownload('${game.id}')">⬇ APK Launcher</a><a class="apk-download-btn" href="${game.dataUrl}" target="_blank" rel="noopener noreferrer" onclick="logGameDownload('${game.id}')">⬇ Datos ISO (español)</a></div>` :
+          (game.apkUrl ? `<button class="apk-download-btn" style="margin-top:8px" type="button" onclick="startGameDownload('${game.id}')">⬇ Descargar APK desde GameHub</button>` :
           (game.id === 'gta-san-andreas-android' ? '<span class="apk-download-btn disabled" aria-disabled="true">APK no disponible</span>' :
-          `<a class="apk-download-btn" style="margin-top:8px" href="${game.url}" target="_blank" rel="noopener noreferrer">${game.id === 'geometry-dash' ? '⬇ Abrir Google Play' : game.id.startsWith('halo-') ? '↗ Ver versión oficial de PC' : '↗ Abrir página oficial'}</a>`)}
+          `<a class="apk-download-btn" style="margin-top:8px" href="${game.url}" target="_blank" rel="noopener noreferrer">${game.id === 'geometry-dash' ? '⬇ Abrir Google Play' : game.id.startsWith('halo-') ? '↗ Ver versión oficial de PC' : '↗ Abrir página oficial'}</a>`))}
         <p class="muted" style="font-size:.7rem;margin-top:12px">Los APK con enlace directo se descargan desde GameHub usando el navegador. Las tiendas oficiales se abren aparte. Android siempre solicita confirmación para instalar.</p>`;
       document.getElementById("downloadDetailModal").classList.add("open");
     }
